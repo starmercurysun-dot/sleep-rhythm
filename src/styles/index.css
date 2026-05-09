@@ -70,15 +70,21 @@
   }
 }
 
+html {
+  height: 100%;
+}
+
 html,
 body {
   min-height: 100%;
   min-height: 100dvh;
+  min-height: -webkit-fill-available;
 }
 
 #root {
   min-height: 100%;
   min-height: 100dvh;
+  min-height: -webkit-fill-available;
 }
 
 body {
@@ -89,6 +95,10 @@ body {
     "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  /* 全屏 Web / PWA 左右安全区（横屏或部分机型） */
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  box-sizing: border-box;
 }
 
 .glass-panel {
@@ -109,14 +119,17 @@ body {
 }
 
 .safe-pt {
+  padding-top: constant(safe-area-inset-top);
   padding-top: env(safe-area-inset-top, 0px);
 }
 
 /**
- * 主内容区顶边：刘海/灵动岛安全区 + 少量间距（配合 index.html 的 viewport-fit=cover）
+ * 主内容顶边：旧版 WebKit 用 constant()，新版用 env()；再加少量呼吸间距。
+ * 与 viewport-fit=cover、添加到主屏幕配合使用。
  */
 .app-safe-top {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+  padding-top: calc(constant(safe-area-inset-top) + 0.75rem);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
 }
 
 @keyframes lt-tab-fade {

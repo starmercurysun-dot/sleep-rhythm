@@ -6,10 +6,13 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1"
     />
-    <meta name="theme-color" content="#000000" />
+    <!-- 与页面背景接近；深浅色各一条，主屏幕/浏览器顶栏更协调 -->
+    <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- default：状态栏为独立区域，避免内容叠在时间/电量下（比 black-translucent 更稳） -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <title>早睡节律</title>
   </head>
   <body class="antialiased">
