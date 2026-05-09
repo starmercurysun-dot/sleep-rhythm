@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PRD §10 UI 规范 + 原型稿浅色极简风格 */
+:root {
+  color-scheme: light;
+  --lt-bg: #f5f7fa;
+  --lt-card: #ffffff;
+  --lt-text: #111418;
+  --lt-muted: #6b7280;
+  --lt-muted2: #9ca3af;
+  --lt-border: rgba(17, 24, 28, 0.08);
+  --lt-green: #22c55e;
+  --lt-green-soft: rgba(34, 197, 94, 0.14);
+  --lt-blue: #3b82f6;
+  --lt-track: #e8ecf1;
+  --ios-bg: var(--lt-bg);
+  --ios-bg-elevated: var(--lt-card);
+  --ios-bg-glass: rgba(255, 255, 255, 0.92);
+  --ios-label: var(--lt-text);
+  --ios-label-secondary: var(--lt-muted);
+  --ios-label-tertiary: var(--lt-muted2);
+  --ios-separator: var(--lt-border);
+  --ios-tint: #111418;
+  --ios-tint-secondary: var(--lt-muted);
+  --ios-green: var(--lt-green);
+  --ios-orange: #f97316;
+  --ios-red: #ef4444;
+  --ios-chart-work: #3b82f6;
+  --ios-chart-sleep-line: var(--lt-green);
+  --ios-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 28px rgba(17, 24, 28, 0.06);
+  --ios-tab-bg: rgba(255, 255, 255, 0.92);
+  /* 主操作按钮：浅色用深色底+白字；勿与 --ios-tint 混用（深色模式下 tint 为浅色） */
+  --ios-cta-fill: #111418;
+  --ios-cta-label: #ffffff;
+  --radius-card: 24px;
+  --radius-btn: 18px;
+  --radius-input: 16px;
+}
+
+.dark {
+  color-scheme: dark;
+  --lt-bg: #0f1115;
+  --lt-card: #1a1d24;
+  --lt-text: rgba(255, 255, 255, 0.94);
+  --lt-muted: rgba(235, 235, 245, 0.58);
+  --lt-muted2: rgba(235, 235, 245, 0.38);
+  --lt-border: rgba(255, 255, 255, 0.08);
+  --lt-track: rgba(255, 255, 255, 0.06);
+  --ios-bg: var(--lt-bg);
+  --ios-bg-elevated: var(--lt-card);
+  --ios-bg-glass: rgba(26, 29, 36, 0.94);
+  --ios-label: var(--lt-text);
+  --ios-label-secondary: var(--lt-muted);
+  --ios-label-tertiary: var(--lt-muted2);
+  --ios-separator: var(--lt-border);
+  --ios-tint: rgba(255, 255, 255, 0.94);
+  /* 深色模式主按钮：系统蓝底+白字，避免与白底/浅 tint 撞色 */
+  --ios-cta-fill: #0a84ff;
+  --ios-cta-label: #ffffff;
+  --ios-card-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --ios-tab-bg: rgba(22, 22, 24, 0.94);
+}
+
+@media (prefers-contrast: more) {
+  .dark {
+    --ios-cta-fill: #409cff;
+    --ios-cta-label: #ffffff;
+  }
+}
+
+html,
+body {
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+body {
+  margin: 0;
+  background: var(--lt-bg);
+  color: var(--lt-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-panel {
+  background: var(--ios-bg-glass);
+  backdrop-filter: saturate(160%) blur(18px);
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+}
+
+.lt-card-surface {
+  background: var(--lt-card);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--lt-border);
+  box-shadow: var(--ios-card-shadow);
+}
+
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/**
+ * 主内容区顶边：刘海/灵动岛安全区 + 少量间距（配合 index.html 的 viewport-fit=cover）
+ */
+.app-safe-top {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+}
+
+@keyframes lt-tab-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-panel {
+  animation: lt-tab-fade 0.22s ease-out;
+}
+
+/* 滚轮时间选择器：隐藏滚动条 */
+.lt-wheel-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.lt-wheel-scroll::-webkit-scrollbar {
+  display: none;
+}

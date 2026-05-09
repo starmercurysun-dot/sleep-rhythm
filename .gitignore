@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs & debug
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+
+# Local env (secrets)
+.env
+.env.*
+!.env.example
+
+# TypeScript incremental
+*.tsbuildinfo
+
+# Vite
+.vite/
