@@ -52,6 +52,8 @@ export function HomeView({
         <h2 className="px-0.5 text-[15px] font-semibold text-ios-label">睡眠目标</h2>
         <HabitFooterCards
           goals={goals}
+          todayBed={todayEntry.bedTime}
+          todayPhoneDown={todayEntry.phoneDown}
           onConfigureBed={onConfigureBedGoal}
           onConfigurePhone={onConfigurePhoneGoal}
         />

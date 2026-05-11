@@ -7,7 +7,7 @@ import { useProfile } from "./hooks/useProfile";
 import { SLEEP_GOALS_KEY, useSleepGoals } from "./hooks/useSleepGoals";
 import type { TimeField } from "./types";
 import { STORAGE_KEY } from "./types";
-import { applyBackupFromParsed, GOAL_DAY_SYNC_PREFIX } from "./utils/backup";
+import { applyBackupFromParsed } from "./utils/backup";
 import { HomeView } from "./views/HomeView";
 import { ProfileView } from "./views/ProfileView";
 import { StatsView } from "./views/StatsView";
@@ -72,33 +72,6 @@ export default function App() {
     }
   }, [notifyOn]);
 
-  /**
-   * 每个「日历日」在当前浏览器会话内仅尝试一次：把长期目标写入当日空字段。
-   * 同一天内用户若清空时间轴，不会再自动回填，直至次日或新开会话。
-   */
-  useEffect(() => {
-    const flagKey = `${GOAL_DAY_SYNC_PREFIX}${todayISO}`;
-    try {
-      if (sessionStorage.getItem(flagKey)) return;
-    } catch {
-      return;
-    }
-
-    const e = getOrCreate(todayISO);
-    if (goals.bedTarget && !e.bedTime) {
-      setField(todayISO, "bedTime", goals.bedTarget);
-    }
-    if (goals.phoneTarget && !e.phoneDown) {
-      setField(todayISO, "phoneDown", goals.phoneTarget);
-    }
-
-    try {
-      sessionStorage.setItem(flagKey, "1");
-    } catch {
-      /* ignore */
-    }
-  }, [todayISO, goals.bedTarget, goals.phoneTarget, getOrCreate, setField]);
-
   const pickerField: TimeField | null =
     pickerSource?.kind === "timeline"
       ? pickerSource.field
@@ -119,7 +92,7 @@ export default function App() {
 
   const pickerSheetSubtitle =
     pickerSource?.kind === "goalBed" || pickerSource?.kind === "goalPhone"
-      ? "长期目标 · 每日自动沿用"
+      ? "长期目标 · 与下方实际记录对比"
       : "记录时间";
 
   const openTimelinePicker = useCallback((field: TimeField) => {
@@ -149,26 +122,16 @@ export default function App() {
         return;
       }
 
-      const todayE = getOrCreate(todayISO);
-
       if (pickerSource.kind === "goalBed") {
-        const prev = goals.bedTarget;
         setBedTarget(value);
-        if (todayE.bedTime === null || todayE.bedTime === prev) {
-          setField(todayISO, "bedTime", value);
-        }
         return;
       }
 
       if (pickerSource.kind === "goalPhone") {
-        const prev = goals.phoneTarget;
         setPhoneTarget(value);
-        if (todayE.phoneDown === null || todayE.phoneDown === prev) {
-          setField(todayISO, "phoneDown", value);
-        }
       }
     },
-    [getOrCreate, goals.bedTarget, goals.phoneTarget, pickerSource, setBedTarget, setField, setPhoneTarget, todayISO]
+    [pickerSource, setBedTarget, setField, setPhoneTarget, todayISO]
   );
 
   const handlePickerClear = useCallback(
@@ -179,26 +142,16 @@ export default function App() {
         return;
       }
 
-      const todayE = getOrCreate(todayISO);
-
       if (pickerSource.kind === "goalBed") {
-        const prev = goals.bedTarget;
         setBedTarget(null);
-        if (todayE.bedTime === null || todayE.bedTime === prev) {
-          setField(todayISO, "bedTime", null);
-        }
         return;
       }
 
       if (pickerSource.kind === "goalPhone") {
-        const prev = goals.phoneTarget;
         setPhoneTarget(null);
-        if (todayE.phoneDown === null || todayE.phoneDown === prev) {
-          setField(todayISO, "phoneDown", null);
-        }
       }
     },
-    [getOrCreate, goals.bedTarget, goals.phoneTarget, pickerSource, setBedTarget, setField, setPhoneTarget, todayISO]
+    [pickerSource, setBedTarget, setField, setPhoneTarget, todayISO]
   );
 
   const clearTodayTimes = useCallback(() => {

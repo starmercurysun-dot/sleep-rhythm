@@ -4,9 +4,6 @@ import type { Profile } from "../hooks/useProfile";
 import { PROFILE_KEY } from "../hooks/useProfile";
 import { STORAGE_KEY } from "../types";
 
-/** 与 App 内每日首次套用睡眠目标的 session 标记一致 */
-export const GOAL_DAY_SYNC_PREFIX = "lt-goal-day-sync:";
-
 export type BackupPayload = {
   app?: string;
   version?: string;
@@ -25,18 +22,6 @@ function normalizeSleepGoals(raw: unknown): SleepGoals {
     bedTarget: typeof o.bedTarget === "string" ? o.bedTarget : null,
     phoneTarget: typeof o.phoneTarget === "string" ? o.phoneTarget : null,
   };
-}
-
-/** 清除「今日已套用目标」标记，导入或修数据后可在当日重新按规则套用 */
-export function clearGoalDaySyncFlags(): void {
-  try {
-    for (let i = sessionStorage.length - 1; i >= 0; i--) {
-      const k = sessionStorage.key(i);
-      if (k?.startsWith(GOAL_DAY_SYNC_PREFIX)) sessionStorage.removeItem(k);
-    }
-  } catch {
-    /* ignore */
-  }
 }
 
 /**
@@ -78,8 +63,6 @@ export function applyBackupFromParsed(data: unknown): { ok: true } | { ok: false
       }
     }
   }
-
-  clearGoalDaySyncFlags();
 
   return { ok: true };
 }

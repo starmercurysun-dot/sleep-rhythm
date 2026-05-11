@@ -4,6 +4,21 @@ export function parseHM(s: string): number {
   return h * 60 + m;
 }
 
+/**
+ * 将时刻映射到「夜间」时间轴：午后至午夜为当天；凌晨视为次日，便于与晚间目标比较。
+ * 用于「不晚于目标」类判断（如目标 23:00，实际 00:30 记为已跨天，晚于目标）。
+ */
+export function nightAxisMinutes(hm: string): number {
+  const m = parseHM(hm);
+  if (m < 12 * 60) return m + 24 * 60;
+  return m;
+}
+
+/** 实际时间是否不晚于目标（含整点同时算达成） */
+export function isActualNoLaterThanGoal(actual: string, goal: string): boolean {
+  return nightAxisMinutes(actual) <= nightAxisMinutes(goal);
+}
+
 export function formatMinutes(total: number): string {
   if (!Number.isFinite(total) || total < 0) return "—";
   const h = Math.floor(total / 60);

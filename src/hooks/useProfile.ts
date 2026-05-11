@@ -8,7 +8,7 @@ export type Profile = {
 };
 
 const defaultProfile: Profile = {
-  displayName: "John Doe",
+  displayName: "Star Harry",
   email: "john.doe@example.com",
 };
 
